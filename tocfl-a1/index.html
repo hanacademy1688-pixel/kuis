@@ -1,0 +1,493 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Simulasi TOCFL A1 – Han Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Han Academy template: light-blue brand, single centered card column, one question per screen */
+:root{--red:#4caec8;--red-d:#2f8aa3;--gold:#a6dcea;--ink:#16303a;--mute:#5f7a84;--bg:#f0f8fb;--card:#fff;--line:#d6ebf1;--ok:#1f8a4c;--bad:#c0392b;
+ --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100%;
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+ background-image:radial-gradient(circle at 100% 0,#d3eef5 0,transparent 42%),radial-gradient(circle at 0 100%,#e2f3f8 0,transparent 38%)}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px}
+.brand{display:flex;flex-direction:column;align-items:center;margin:4px 0 20px}
+.brand img{width:230px;max-width:70%;height:auto;mix-blend-mode:multiply}
+.brand small{color:var(--mute);font-size:12px;margin-top:4px;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px -14px rgba(20,60,80,.25)}
+h1{font-size:26px;line-height:1.2;margin-bottom:8px;text-wrap:balance}
+h1 span{font-family:var(--zh);color:var(--red)}
+h3{font-size:15px;margin:18px 0 8px}
+p.lead{color:var(--mute);font-size:14px;line-height:1.6;margin-bottom:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.facts div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.facts b{display:block;font-size:20px;color:var(--red);font-variant-numeric:tabular-nums}.facts small{font-size:11px;color:var(--mute)}
+label.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--red)}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,.opt:focus-visible,.dots button:focus-visible,.pill:focus-visible{outline:3px solid var(--red-d);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.btn-wa{background:#25d366;color:#fff;box-shadow:0 4px 0 #128c4a}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
+.stack{display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.pill{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .25s}
+.sec{display:inline-block;font-size:12px;font-weight:700;color:var(--red-d);background:#e3f3f8;padding:4px 10px;border-radius:99px;margin-bottom:6px}
+.help{font-size:13px;color:var(--mute);margin-bottom:14px;line-height:1.5}
+.passage{background:var(--bg);border-radius:14px;padding:14px 16px;font-family:var(--zh);font-size:18px;line-height:2.1;margin-bottom:16px}
+.passage .line{display:block}
+.passage .who{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--red-d);margin-right:4px}
+.passage .ttl{display:block;font-family:"Plus Jakarta Sans";font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.passage table{border-collapse:collapse;width:100%}
+.passage td{border-top:1px solid var(--line);padding:2px 8px}
+.qn{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.q{font-family:var(--zh);font-size:22px;line-height:2;margin-bottom:16px;font-weight:600}
+.pic{font-size:72px;line-height:1.2;text-align:center;padding:10px 0 4px;margin-bottom:10px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-family:var(--zh);font-size:18px;line-height:1.9;padding:10px 14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;color:var(--ink)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:700;font-size:14px}
+.opt.sel{border-color:var(--red);background:#eef8fb}
+.opt.sel .l{background:var(--red);color:#fff}
+.opt.right{border-color:var(--ok);background:#e6f5ec}.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrongpick{border-color:var(--bad);background:#fbeceb}.opt.wrongpick .l{background:var(--bad);color:#fff}
+.nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:20px}
+.dots button{aspect-ratio:1;border:0;border-radius:7px;font:inherit;font-size:11px;font-weight:700;background:var(--line);color:var(--mute);cursor:pointer;font-variant-numeric:tabular-nums}
+.dots button.done{background:#c4e6ef;color:var(--red-d)}
+.dots button.cur{outline:2px solid var(--red);outline-offset:1px}
+ruby{ruby-position:over}
+rt{font-family:"Plus Jakarta Sans";font-size:.5em;color:var(--red-d);font-weight:600}
+.nopy rt{display:none}
+.oov{text-decoration:underline wavy #d9a400}
+.score{text-align:center;padding:6px 0 18px}
+.ring{width:150px;height:150px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center}
+.ring div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center}
+.ring b{font-size:40px;line-height:1}.ring small{color:var(--mute);font-size:12px}
+.msg{font-size:15px;color:var(--mute);margin-bottom:18px;text-align:center}
+.lvl{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:99px;background:#e3f3f8;color:var(--red-d);font-weight:700;font-size:13px}
+.wrong{background:var(--bg);border-radius:12px;padding:12px;font-size:13px;line-height:1.6;margin-bottom:16px}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px;align-items:center;margin-top:8px}
+.bd .bar{margin:0;height:7px}
+.bd small{grid-column:1/-1;color:var(--mute)}
+.bd b{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.6}
+.review{display:grid;gap:14px;margin-top:16px}
+.review .item{border-top:1px solid var(--line);padding-top:14px}
+.review .q{font-size:18px;margin-bottom:8px}
+.review .opt{cursor:default;font-size:16px;padding:6px 12px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.v{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);min-width:0}
+.v .h{font-family:var(--zh);font-size:20px;font-weight:600}
+.v .p{color:var(--red-d);font-size:13px}
+.v .m{color:var(--mute);font-size:12px}
+.v.extra{border-style:dashed;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,30,40,.45);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .card{max-width:380px;width:100%}
+.modal h3{margin:0 0 8px}.modal p{font-size:14px;color:var(--mute);margin-bottom:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.bar i,.btn{transition:none}}
+</style>
+
+<style>
+.tm{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}.tm.low{color:var(--bad)}
+.bar i.low{background:var(--bad)}
+.audio{display:grid;gap:6px;margin-bottom:14px;background:var(--bg);border-radius:14px;padding:12px}
+.audio small{color:var(--mute);font-size:12px;text-align:center}
+.picopts{grid-template-columns:1fr 1fr}.emo{font-size:46px;line-height:1.2}
+.rules{list-style:none;display:grid;gap:8px;margin:0 0 18px;font-size:14px;line-height:1.5}.rules li{display:flex;gap:10px}.rules li>b:first-child{flex:none;width:22px;color:var(--red-d)}
+.zhf{font-family:var(--zh)}
+details summary{cursor:pointer}
+</style>
+<div class="wrap" id="root">
+ <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWUAAABaCAYAAABg3kd3AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAACLKSURBVHhe7d15eBvlvS/w72jfbMu7Le9xbCdxFkJMlhOyFQg5BMKa3gOUG7i0tL2n4eFQWlIOabntAwEC91620/ZeDjQclh5KIM0KNBCSkOSGbIQkjuPYsR3bsi1bsmXJ2qW5f1gS0mhmNJJGtlLez/PoeZLRaPGrmd+88/u98w5F0zQNgiAIIiNImAsIgiCIyUOCMkEQRAYhQZkgCCKDkKBMEASRQShS6MssNo8PB3rMGPP6sbgsD2U6FXMVgiDSxOz0YNTjQ6lWCZVMynw6aWanBwqpBFkKGfOpGIKDMk0DezoHsLN9AMMuL4q1SvxjTRFurC5irirYJ50m/LWtH8MuL5QyCW6oKsQ908pBUcw1E7ejvR/vnO/BmNcPANDKpbh3ejluqS1hrpqUs0M2vHzyEvrHXKABaGRS3NVgwF11hqS+P00Db5y9jJ2X+uELjP8kUorC2gYD7p1ezlx9Qrh8frx8qgOHey3w0zQoAOVZajzWVIspei1z9bSgaeCr/mHsujSAS1YHRj1eRG6xCqkEeqUcswqycGNNEabnZUW+XFTpbo8Lw3a8eKw9vE1FklIU1CxBIkcpg0GnwpzCHHyvskDQTs/lxMAI/v3MZfTYnVFtnCytXIqZBdm4e1oZalnax+Ly4qWT7fhmcBS+AA2ZhMKKigL896tqIJMksRMx0DSw81I/3r9gxIjbCwrA1FwtNsyvQ5FGGbXuqMeH10514Kv+YfgCNJRSCW6dWoIfTK9Ian8OiYwToIA5hTlYP7cm5vMjSZ966qmnmAvZvN/aiy1nuzHi9sITCGDY5cWZIRsqs9Uoz1IzV49rb9cg/vhNF4Zd4+/n9PlxbsgGb4DGVUU5zNUT8rXJit+f7gwHZADwBmhcHB5DQ14Wb4MIMerxYdPRi+i1u8LLvAEaZ4dsCIDG7MLsqPWFOGsexZZz3XD5A+FlNACj3YWmEj1ylPKo9SfCW809+LTThG+/0fjf3mVzYklZHmSS9Ga/jvYN4zeHL2BPhwn9Y264I9omxE/TGPP60WF1YG/XIA70WlCoViS1TcaTzvZw+wN47quL6Bp1Mp8CgtuCJxCIedg8PhjtLpw0WbGtrR+nTFZUZqlRoFYw34KXyeHGs1+1oW/s2206Vd4AjV67C/t7zDFxgqaBZ7+6iFMmK4J9EARooMPqgDsQwNwUYwBNA6993YGtrX1w+r6NAxaXF0NOD5aU50et+8zRVhzrHwl/Fz9No9lig8nhxoLSvKQC8wetRrxyqgNWtze8rH/MjW8GR3FteT6UUvbthX0pw6jHh/3dZvgZh0+nz48jxuGoZULQNPBF9xA8jJ2MBnB60Mq68wlF0+ONERmQQ0Y9Pvy5pSflXsBho4V14/XTNLZd7MOBHjPzqbiO94/A7vUxF8Pu9ePSiIO5OO06rA7suzwU02MDgAsWO/Z0mJiLRTPq8eF/HLmAp4+2wuRwM5/mRAPosTmx6ehFvHzyUviMQwzpbg+Tww2z08NcnBA/TaPZbMOGg834n8fbMeqJ3Z647OsewmACbZ0ItjjRNjKGtpGxqGUI/oZ7Lg3g88tDzKcS8m5LD/Z2DcbELADotTthi2gbi8uDAZa/fTxOmfFuSw/zqbg+vzyE/2zpjYlxANA35sI3g6PMxWGCgnLfmAvDrm+jfaReO/uRnY/Z5YHJwb4Bjnn9sCewMTGdHrSy/tghbSNjOD1oZS5OSIfVwbnDu/wBvNfSm/AOZuFo3wBNw+mPPcCk277uoagjfKQATeNAjxmuiB6IWEwONzYcaMbx/pGkD55+msberkG8fPJS0u/BlO72uDTigJ2lI5EMX4DGvu4hPLLvDC4M25lPs+qxxaZMxMQMjka7i7Pz5fIH8IfTnTjal3iHD8GUwe5LAzGfGeIN0FHBUqeQQSuPTQ0hyY6WyeHG+xd6o856I+Uo5ajPjU3nhAgKyv12NzwB9g9IhtXtZe0ViuGzy0OsveSQMa8/5V6Ng+f9AaDX5sR/NHczFyfFF6Ax6k5PW3ExOz042jfMu5N2jTpxsNfCXJwSk8ONXx9qQbct8QM9Ew3gQI8Z77f2Mp9K2GS1R6oGHR787kgrvjal1glJlZSiMC1Px1zMy+nz40/nuhPu3Lh8frzV3J3QWYJSKsENVUWQc6SfXP4A3j3fI+isze0P4KWTl6JSm0xT9VreFCr7t7hCmRxuNJttzMUx2kbGBDVwsmgAh43DCR3p03XqmIyTJisGOc5kQryBAI73jzAXJ83l8+N/nWjn3ZgT5adp7L40gE5raumfyWgPsVjdXrxwvB3n4uwX/SzpuFQppBIUahR4cFYlbqopjnpuwOFmPbWP1Gtz4v0LRuZiXn9t70erRdjZQaQVFfloyOPuvfbaXfi/33TFPfP6oNWIc0Pcba1XynFHfSlzcZS/q6B8qNeCIQFH1iGnB4fS3Ktx+vx4u7lH8BGb61RrotE0sL97CF4BZ0bNZhs6Ugx4IX9pNaLZnPjOFI/F5cXOSwPMxYJNVnuIyer24g9fdwreFiMppBI8Oq8WO25fkPBj65pr8MaNc3FLbUlShTI6mDYS2rnptbvwaSd7HjkelUyK+2dWQs9TUD/WP8KbX/7aZMWO9n7Oz5dLJLhnejkacvnPGgQFZaffjwDHB2UKtz+Ag71mQd8zQNM42GvmzGnFM8KRW2TqGnXgg9bEjvST7ax5FO0CC4tWtzehXBuXs0M2fNxhivvb6ZVy3FVvwL9dPxs7bl+Ad1fPw8NXT0FDno53pz9lsiZ9ZjQZ7cFUqFHg/6ycgx23L8CfVs3FC8sb8eCsSlxToufMhTJ1jTrwTjN3QOEj4WvcNHP6/Nh6sS9uvp6mITjFwKUhV4eba4sh5fh7/TSNPR0m1rMOs9ODP37TxZs6XWTIxSoBQ4gFBeVRt4+zsJUMi8sLr4jvh+CO180xnIhN96gTp5LMtcXbQEJoAJ92miY9p5eI/d1mwfl+OjhsLZkeWAhNA+9f6OV9DylF4YaqQry5ai7WNVagIji0Kkshww1VhXhhWSPWz53COo4XwR07stqeiIluDzYuXyBcx8hXK9CQq8NtU0vx60UNeG91E361oC7uRUahHPuZIe6q/0QaE9imANBqseOv7f3MxVG+6h/GMRHSR7fWlmB6PndP1ur24vVvuqJiAE0DW851o5enFlKmU2Fdo7Axz4KCstgcXvF73vsuD3FWO9m4/AHsS3HYjRBjXj/ebekVHMgnk8nhTvhA1T/mFnx6year/mG08OQApRSFO+tLsX7uFN4LCm6oKsRP5lRDxTL2k0qytzcZ7ZEoigL+wZCHV6+bjaXl+eD7K+1eH3a2J5/KERPXaCM28WoDox4f3m7uiRqPnCyVTIofz65Gnoo7jdE+MoY3z35byN/XPYQjRgtnIVglleD7DWW8xb1IsVvwFcjkcPMOg+MyUTnAVosdWy/2MRdnnNODo5xDH7l4AwHs7x6KWwDh8vnlId6daVqeDt9vKBPUw/heZQFuqyuNOv2kANTl6lCdrYlaV4jJaI9kySQU1s+tQWMB/xWNE7XNi83i8uIvrUbWdv2g1YiuUeF/kzd44Q2X6hwN/mlaOedoDBrA55cHcaDHDJPDjT+3cA9/owAsMuRhRUUB8ylO7J96hRFa4GNKVw6QyU/T+LjDJHjM6GRIpKDF1D7iwFlz4qfFfWMuXBzhbhOVVILb6ko5r3xic+/0cvxqQR1mFmRjdmE2HpxVhScX1gsK6pEmoz1SpZJJcdvUUs40DoLb/Ff9E9eTF9Ox/pGY7/61yYpPO02cvVQ2kekgLquqi7DIkMtcHBYaJvfKqQ7WC8lCyrLUgtMWIcK39gwVr8CnlEo4d2o6mItOtuCXiBG3F2+d656Qz0pGvIKWVi7lTAHYvb6khoPF64lWZKuTutx2QWkuNi2ZjqevnY5bp5bwpj24TEZ7iGF+SS7vhQl0sLAaye0PiF7jSUVFlpq1l+r0+cd7pcEzK5dvPDXIVlyTSSjO30cIigLWNVbw5up77S7eepFaJsX9jRXIT/CS99i//AoTr8A3r1iPecV65uKwXlvyBT8mmYSChqeXci44yiAT8RW05BIJ1jaU8c6ncKx/JOECV4vZzltAnlWQzXlATbfJaA8xUNT4Ns8XkHrtzqjend3j400hTbTqHA3ngaXD6ggX/T7pHGQdk0xhPM8udGQKlyKNEvdML2etU8RDAVhRUYAFpdy9bS6Jf1qG4SvwqaQSrKgswPcqCzhP6cQs+EkoCjdNKebcGPw0je3t/aJeICGGeAWtEq0SN1QVoqlYz1lISqbAxXeJvko2PsPYZJis9uCik8sSmpBqRkEWb+fA5vGjx5ZZ22AkKUXhn6aVse5HfprGjvYBfNJpwgetRtYxwVXZGqwUMPRMiKXl+fheZSHn78ylVq/FAzMrmIsFSTkot1jsuOWjowk9XjjeFvdqHiE6rA7eK/ga8nRYUJIb95ROzOJHdbYGy8oLOH9Ek8ONP529zFqwmCx8OXlJcDhatkKGVTVFnMEh0QJXaN5aLrlKOWpyEi/OiWEy2oMPRY33vIQqUCmQreSewjNA04Lnl/H4A3jheFvMPsz3WPPRUdyz6wSeOnwBF1h6skJcVZTDuR9Z3V784XQn6/UCCqkEd9UboGMJ6Ml6YGYF69SjXLRyKdY1ViQ9H3PKQXkyHegxc04SI5dIsKyiYHyDpoBlFQWseSqkoeB3Z30pSrTcuaiTJis+7xand56qeDn5ArUCi8vyAAA1ORrMyOeu7idS4PIEArxFtByljDc9kC6T1R5iylcrkM0zr7LHH8Agx0FHDHTwZg0nBkbw5Jfnk57x7fsNBpRxTMHKlfa6uigHSyOm5RSDSibFg7OqeNs0REJRWD2lOKXph9mj1BVg1OPjnSSmRKuMyucsLc9HdQ77D0yLPOi/SKPE6incVwZ5/AH8Z0tv1NVHfEE8neLl5OcW5USNr7y5thg6OfvGafeOT/EqhMPrh8vHHZS/a+0htmR7aWJz+QP4tDO5Okq+WoG7p5UJzukWaZS4f2ZlQiMdhJpZkIVVNUW8uXoAmJGvw9p6A3NxQoT9tROIEjjQ/9SAlXUOVDBOMUOUUgmWlOVzvreYOUAAuLG6EPU8M2P1j7nw7vnkLnsV06FeC2dOXq+UY/WU6IlkZuZno1bPnVZI5ZLmTPD30h58czhMNLa8r1BLy/OxZmoJ534bIqUorKkt4R0tkaq19QY08OzTeSo5fjy7OuUDYsYF5SyFDLk8V9OEHDZaOPPSkaeYkRaX5XGeEouZA0Swp3IPR7ECwd75oV6LqGmTRMWbVW9GflZMXjdeKkisyZ5Cl1JPpExuj0Sx5VtDZBKKN+csJgrAlBzh+Vg2a+sNmMFz6TMAzC7MxpqIW70ppBLIkxgKyUclk6KJZyTX7MIcVItQB2HfkjJcvAIf8xQzpEijxOKyPNbiAYJz4nYmcGVQPFcV5WBldRHn57n8AfzlglG0tEmi+ApaoZErbJaU5aEqmz1oBmgaJwaSn6A+JJG5EcSSye2RKL7L+iUUBbWUvbMgJq1cipXVRUmPQghRyaT4l3m1nL3gMp0KP5tbE5W20MikKfdYJ0vKQXl5RUHMlH3xHo81TYVCYJ6IDV+BTyeXYVkFd6J/RUUBZ8Vc7IIfANzDcdPIkFRm70pFvIIW34UbKpkUS8u5U0FiFLgSmRtBDJneHokYcnpg5bkxgkIiQYkuttPCJkshw/9eMTNmHxby+PPNTfjZ3BpRgmORRomHZlfHFNtylHKsv3oKayfsSpV8ZJwk8Qp8tXoNZuZzj2+tztZw9mpSLfhJKAoaRrpCJRsfHsOXxtjfM8SZH08XvoKWhKKwpIz7xo4IngUwd5AQIQWueKeXfKff6TDZ7SEmo92FUQ93+ymk/Bc5Zaqri3PwqwX1KNYoQVGAQafChvl1aOQZAXMl4t7KIvh4hi5NtKN9w+gf4w5gpwdHsWZb7NjJ8BjKbUdxmuemhakU/OQSinV2qXhpjDGvH+d50jHpwHfRTYCm8cbZyzFtF/l4+PMzvIEzXoEr3unlsMuT9HSbyZjs9hDTKZOVd26HXJXiiu1ZzizIwus3XoXtty3AH2+Yg5lxJmC6EgkKyn08QXAipTJJjFBiF/xC4qUxJlK8nLwY4hW44o2lHXJ6RLugJ55MaA+xxDuTRLCIytfrJybXFfXLxJskRizpyAHGS2NMJL6cvFiE3N2Fr7c25vWLnt/nkintIYa/tvXxXsYvl0gwu5A7vZcJmCnA75orKih/2WvhnCRGTOnKAcZLY0wEm8eHY/38PSmxxLu7S32ujrM4BgDH+oc5JzbnQ9PjM6H9uaUXuzsGeEciZFJ7pOprkzXubbVyVXLMyfCgnK9iH7b6XXHFBOVRjw9neHLBYuPKAQ67vCnlOu+qN6AqiQnXxXLObMPABKWj4k32NCM/i/fMweLy4t/PXua8pJZNr92FR784iycONuOd8z34/ded+PHfTrPeVw0Z1h6pONY/gs3H2uIWqbmGixKZY1KCMt+RnEu8Ap/Yhl1e1oJggKZT6lVlK2T4wYxyzlnr0o2voJUObSNjrAc3AJiq16I8zkUip01WbD7WxtvbDTlstGDDgWa0jYxF/UYWlxfvne9hrRNkUnskw+Ly4oXjbXjmaGvcgJyjlOO6Kvax1kTmmJSgPOj0cF6Nx2YiCnxM6Sr4ITgJ+z8Ycic8jTERBS0mvgIXRQGLDXmcc4QgOGTwsNGCf/7sDA4bLay/R6/dhWe/uojNx9o4R0AMOj2wuKIvDMm09ojHF6DRaXXgnNmGt5t78OgXZ/HgJ6ewv9sc92yCwnhbT8/7+xut8PeGomm2zTzai8fb8QXHrGbLKwrw86Za5mJe718w4j+av73xYKRpeTpsXtYYtezM0Cie+X8XOfPJcwqz8bvF0xOeiISmgY2HzrP2iBG8EOWJhXWYFTGvr9npwRNfnoeRpZiSpZDhd4unCRplYXZ68OShFvTw3AE35L4ZFfh+Q2qTnADjd9zd2mpk7elLKAr3N1bg9rpS5lNxdVgd+PWhFs6AWJerxaYlM1gr/qMeH/714HnBV1IqpBKU6VTQyqUI0ONziAy7vazBOlKZToVNS2ZEXcKfSe2xv9uMl09dSqizkoipei02LZnOOgxRrG06ERsONHOmlMTY3tP1N/HFrmRiIZvYvSRBEzFHQby7QISm6EwURQE3VBVxXl2YroIfgkPC1tYbBM2AxbZhJSreUCmu+UKEqMnR8E5VyFfgylbIcHtdqaB2QHCGvQ6rA2eHbGg222BxxQ/IFIA5hTlRATlT2yMdSrUqrE/yyjqbx4dH9p2NGZfNfKzdcRx37zwR9bhv90n8+lALa6cnlUmKUuUN0BN+xWgihO0Jk8jm8aHFwn5EBYDyLBWWJLnzAMBCQy7vgeXM0CjMHPMhpGpFRQEWGbjn4ggRYwO+YLHzzqG7yJCbUgHohqpCzqKdyx/gPWVnuwu1mAw6Fe6sj+7xZnJ7iKlMp8KG+VMxJYleYSJcPj/sXl/UY8TtxSmTFZuOtsbcyy5dv7UQAZrmvbhmsgkKymKPG8xWyjhvZsmcl8LkcHMe1ajgPfiS6QGEKKUSzC3K4QyMNs/4xpUOVOjmjDwHBQAo1SYfHEI6rA7OYplOLkvqXmKRGvJ0MHBMGIPgVKV87plWjrvqDZzbRbIKNQr8S1NtTIDNtPaQSijObTAZFDU+K+LzyxrjBmQJJe5nM415/WgdHotaVshxwKOCbZFOSqkE5Vncv02y2K7mTYagoFykUbL+aBKKYs0TxqOTyziPlMyZoEbcXs4iRlmWGjcz5rdNxs1TilHKsQN5/IGoKxrzVIqYA0eISiZJ+ACWr1bgZ3NrON9TQlHQckyingiuAwsFYEGpPipvngylVIJba0s5U0E2j4/3ztUUBfxgRjk2zK/jnF41EVQwj/q7xdPRkBs77WOmtUdVtpqzZ50ICkB5lhr/uqAeG+bX8V41GZKrkqd1/mW2QMu1n8ilEhSIME45T6VAFsd+k8x+GmLQqVhjnoSikCfC94bQoFyfq2UNDLkqOZpKuOcX5VKfq2UNQjq5LOb96nJ1KGY5qqqkEqytNyR8+242+WoF/ksD+x0OSrWqqCug+EYMNOZnozSJO2Y05mfhv82sZP18vVImymD/OYXZrMPwDDoV7plezlyclKXl+VjMko6hWHK6XBaU5uL318/GHXWlSU+ao5FJcWe9AZuXNcYc5EMyrT3KdWrUsxw8hNLKpVhQmovnls3A76+fnXBPfxHHNi2GfLUC8xg59rlFOazbe5ZChqk899MUiqKAWYXZMW0PAHV6XVL7KYLzNjPPuhCsjYh1paT0qaeeeoq5kKlIrUS/w41OqyNcGNEr5fjRrKqk7jislcuglElwenA0nC/VyKRYO60Myyuix1EqpRI0lejRN+bCkNMDP01Dr5TjvhkVot2xFsHiTKFaifMWO1z+ABRSCa4uzsHPm2pjjoANuTr46ADaRsbgp2lIKQpNJXr889wa1qOoEDU5GlRla9BhdcAWLGoWaZT42dwa3vvACVWepUZltjr8/hQ13pN8dF5t3LHCQlEUcE1JLobdXnTbnPDTNHKUcqyZWop1jRW8V+9FkknGU0q315WiSKPAsNuLUY8PHCdMQDDQFWmUuKPOgA3zp6KpRM/7eZnWHhQ1fgfkC8N2DHP04qXBs6YspQy1ei0WlOZibYMBD86sxH9trMDS8nwUqmMDhhDMbTpVVDDALjbk4edNtTEpukKNEhdHxtAXUcRWSCW4s64UCxM8oHCpyFLj7NB4MRjBNm7I1WH91TWsnUwhlFIJSrRKNJvtGAvmpaUUhVunloh2b0BBQ+JCbB4fhpwelGqVKeVxQ1w+P/rG3MhWyETp8U4Gm8eHLAGniERqaHp87umvB63hnSGkVKvCnMLsK3Yb+q6iaeCkaQT7u81Qy6VYWVWY1DC1eFw+P/rH3CgRKW6FhOJXgVohagxIKCgTBEEQ6ZXcuTZBEASRFiQoEwRBZBASlAmCIDIICcoEQRAZhARlgiCIDEKCMkEQRAYhQZkgCCKDkKBMEASRQUhQJgiCyCAkKBMEQWQQEpQJgiAyCAnKBEEQGYQEZYIgiAxCgjJBEEQGIUGZIAgig5CgTBAEkUFIUCYIgsggJCgTBEFkEBKUCYIgMggJygRBEBmEBOUr0HPPPQeKojgfy5cvh91uZ13/ueeei3qvvr4+VFVVxX0d32PdunWs71dVVYW+vr7wc8z33LFjR9Rzka9lPsrKyvD4449jdHQ06jUAcOLECWi12pjXhB5s34MN8/NfffVV5io4cuQIlEolKIqCVqvFiRMnmKsAAKxWKxYuXBh+r+rqavT29jJXAxjfP/I3oGkajzzySPg9HnroIXi93vDr4v0+kb9LyLp162LWoygKOp0ON998M5qbm5kvISYYCcrEFcFoNOL5559HU1MTurq6mE+nxc6dO+F0OqOWffLJJ/B4PFHL2LS1teHMmTPh/1++fDnq/0J8+OGHeOWVVwAA1113HTZv3gy5XM5cTRRjY2PYtWsXZs2aha1btzKfJiYQCcrEFeXixYt48803mYvT4uDBg1E9x+HhYezatStqHS579+6Fw+FAWVkZysrKQNM0du/ezVyNU2dnJ375y18iEAhAr9fjmWeeQU5ODnM10QUCAWzevBlWq5X5FDFBSFC+wj377LOgaTrq8cUXX0Cn0zFXTdjjjz8efk+j0YjKykoAQGVlJYxGY/i5LVu2MF+assjPsNvtePLJJ8PPHTt2DC6XK2r9kGXLlsFms0W1R1dXF0pLS5mrxuVwOKJSLCdOnOBMV0RyOp3Yt28fAGDp0qVYunQpAOCzzz7D0NAQY+1YNpsNDz30EC5dugSJRILXX38d8+fPZ64WhW07iPe7bN++HTRNw+fzYffu3dDr9UDwwGc0GpmrExOEBGUi42m1Wtx2223QaDQAALVaDZlMxlxNVKtWrQIA7Nq1C8PDw6BpGtu2bQNN01i6dGn4u7Bpb2/H0aNHgeBBYtmyZQCA1tZWtLS0MNaOFggE8Nprr+Fvf/sbAGD9+vW44447mKuJSiqVYsmSJZgzZw4AQKFQQKlUMlcjJggJykTGs1qt2LJlCxwOBwDgmmuuSXtQNhgMKCkpCfeOTSYTPvvsM8hkMsyfPz/8XdgcOnQIIyMjkMlkaGxsRGNjI2QyGXw+H/bs2cNcPcqXX36Jp59+GgBAURRWrVoFiqKYq4nK6/Xi448/xpEjRwAADQ0NKCoqYq5GTBASlK9wGzZsiKqiCx1pkOkuX74Mg8EAiqKg1+ujCl4/+clPmKuH7d+/H1lZWVFtwhzlIUReXh6WL18Omqaxfft2nDlzBhcuXMBVV12FhoYG5uphLpcL27dvBwCUlZWhpqYG06ZNQ319PRBMYfDla2majvr3M888w7t+SDLbwZo1a0BRFBQKBdauXQuPxwO9Xo/nn39elPQXkRwSlL/j/H4//H4/c3HapPJZ9913Hz788MMJKXiZTCbceuutQHAY3BtvvAGaprF69WqYzWbm6mFGoxEnT54EADQ1NaG4uBh6vR7Tp08HAJw5cwZtbW2MV0WTSCTh/P3Bgwfx3nvvMVdJi9raWhw4cCBu/ppILxKUr3DMAg9bUStUwAGA7u7uqN5YZ2cnBgYGgGDPTqvVhp9LhlwuD/eyRkdHowKYz+cLByy1Wo2SkpLwc0yhQt/x48fD+duTJ09yFvhC2Ap9t9xyC3M1QVasWIFp06bh+PHjeO+996DRaOK+15EjR9Df3w8A2Lp1K+RyOeRyeXiYmcPhwN69exmvirZ+/Xrs2rULBQUFAIDf/va3cQO5kO2Aafv27bDZbOGcd0dHR/i7E5OHBOXvgFBOEwDeeecdfPzxx/D7/ejp6cETTzwBn88HAJg9e3bK+cvIXuHIyAg2bdoEs9kMv9+PLVu24KOPPgIAFBUVwWAwMF4da86cObj77rsBAOfOnZuw4XAIfsfrrrsu/P8lS5ZgxowZUetE8vl82LlzJ3NxjD179kRdpBNp7ty52LhxI2bOnInHHnsMCF7U8uKLL4Z/JzHpdDo8/PDDoCgKgUAATz/9NOd3IyYGCcrfAbNmzcK8efOAYKC86aabIJPJUFFRgYMHDwIANBoNrr/+esYrEyeTyXDXXXeF///uu++ioKAAMpkMP/zhDxEIBAAA119/PYqLiyNeyU4mk+GnP/1puLf80ksv8fYa2XLKfFfe8aEoCvfeey8UCgUQTJ+o1WrmamEDAwPhYllTUxMsFku452qxWNDU1AQAOH36NDo7OxmvHpednR0e+fDAAw+gsbERAPDGG2+E35sNM6dMsVyhyWXlypXhYXv79+/Htm3bmKsQE4gE5e+AnJwcvPzyy1FpDKbf/OY3uPrqq5mLk3LnnXfiRz/6EXNxWF1dHTZu3Ch4BEVkb7mvrw+vvvpqVAomnWbMmIGVK1di/vz5uPbaa5lPRzlx4kT4asNFixYhNzc3/Fxubi4WLVoEBA+Mhw4dCj/HpaioCBs3bgRFUfB4PNi4caOgIJuoyN4ygqkQk8nEXI2YICQof0fMnz8fx48fx/333x+VN164cCH27NmDX/ziFymnLkLkcjlee+01vPXWW+GeHoKpjUcffRSHDx9GVVVV1Gv4MHvL77zzzoTN0ZCTk4MdO3bg6NGjvN+Zpml8+umn4f+znXVELtu+fXvc/DiCIyRWr14NBHuxb7/9NnMVUUT2ls+dO4cPP/yQuQoxQSh6orocBEEQRFykp0wQBJFBSFAmCILIICQoEwRBZBASlAmCIDIICcoEQRAZhARlgiCIDEKCMkEQRAYhQZkgCCKDkKBMEASRQUhQJgiCyCAkKBMEQWSQ/w/9MFos3rQG4QAAAABJRU5ErkJggg==" alt="Han Academy – Future Maker"><small>Simulasi TOCFL A1 · Listening &amp; Membaca</small></div>
+ <div id="app"></div>
+</div>
+<div class="modal" id="modal"><div class="card"><h3 id="mt"></h3><p id="mp"></p><div class="stack" id="mb"></div></div></div>
+<script>
+/* =====================================================================
+   DAFTAR KOSAKATA (kumulatif) — tambah kosakata baru sebagai batch baru.
+   Format: [hanzi, pinyin, arti]
+   ===================================================================== */
+const BATCHES = [
+  { name: "Batch 1", date: "29 Nov 2026", words: [
+    ["我","wǒ","saya"],["你","nǐ","kamu"],["他","tā","dia"],["我們","wǒmen","kami / kita"],
+    ["你們","nǐmen","kalian"],["他們","tāmen","mereka"],["爸爸","bàba","ayah"],["媽媽","māma","ibu"],
+    ["姐姐","jiějie","kakak perempuan"],["妹妹","mèimei","adik perempuan"],["弟弟","dìdi","adik laki-laki"],
+    ["哥哥","gēge","kakak laki-laki"],["兄弟姐妹","xiōngdì jiěmèi","saudara kandung"],["幾","jǐ","berapa"],
+    ["個","ge","(kata bantu bilangan)"],["位","wèi","(kata bantu sopan untuk orang)"],
+    ["哪國人","nǎ guó rén","orang negara mana"],["嗎","ma","(partikel tanya)"],["日本","Rìběn","Jepang"],
+    ["美國","Měiguó","Amerika"],["台灣","Táiwān","Taiwan"],["呢","ne","bagaimana dengan…?"],
+    ["很","hěn","sangat"],["高興","gāoxìng","senang"],["認識","rènshì","kenal"],["朋友","péngyǒu","teman"],
+    ["同事","tóngshì","rekan kerja"],["同學","tóngxué","teman sekolah"],["銀行","yínháng","bank"],
+    ["電腦","diànnǎo","komputer"],["公司","gōngsī","perusahaan"],["老師","lǎoshī","guru"],
+    ["小學","xiǎoxué","SD"],["大學","dàxué","universitas"],["中學","zhōngxué","sekolah menengah"],
+    ["念書","niànshū","belajar / bersekolah"],["回","huí","pulang / kembali"],["放假","fàngjià","libur"],
+    ["一","yī","satu"],["二","èr","dua"],["三","sān","tiga"],["四","sì","empat"],["五","wǔ","lima"],
+    ["六","liù","enam"],["七","qī","tujuh"],["八","bā","delapan"],["九","jiǔ","sembilan"],["十","shí","sepuluh"],
+    ["百","bǎi","ratus"],["兩","liǎng","dua (+ kata bantu)"],["有","yǒu","punya / ada"],["只","zhǐ","hanya"],
+    ["也","yě","juga"],["都","dōu","semua"],["運動","yùndòng","olahraga"],["運動鞋","yùndòngxié","sepatu olahraga"],
+    ["打網球","dǎ wǎngqiú","main tenis"],["跑步","pǎobù","lari"],["散步","sànbù","jalan santai"],
+    ["公園","gōngyuán","taman"],["喜歡","xǐhuān","suka"],["電視","diànshì","televisi"],
+    ["打電話","dǎ diànhuà","menelepon"],["電話號碼","diànhuà hàomǎ","nomor telepon"],["幾號","jǐ hào","tanggal berapa"],
+    ["幾月幾日","jǐ yuè jǐ rì","bulan berapa tanggal berapa"],["生日","shēngrì","ulang tahun"],
+    ["生日禮物","shēngrì lǐwù","hadiah ulang tahun"],["回電","huídiàn","menelepon balik"],
+    ["請問","qǐngwèn","permisi, numpang tanya"],["您","nín","Anda"],["是","shì","adalah"],["哪位","nǎ wèi","siapa (sopan)"],
+    ["北電公司","Běidiàn Gōngsī","Perusahaan Beidian"],["台灣銀行","Táiwān Yínháng","Bank of Taiwan"],
+    ["工作","gōngzuò","bekerja"],["教書","jiāoshū","mengajar"],["法國","Fǎguó","Prancis"],["法文","Fǎwén","bahasa Prancis"],
+    ["英文","Yīngwén","bahasa Inggris"],["中文","Zhōngwén","bahasa Mandarin"],["跳舞","tiàowǔ","menari"],
+    ["唱歌","chànggē","menyanyi"],["聽音樂","tīng yīnyuè","mendengarkan musik"],["有沒有","yǒu méiyǒu","ada atau tidak"],
+    ["是不是","shì bú shì","benar atau tidak"],["請","qǐng","mentraktir / silakan"],["吃","chī","makan"],
+    ["大餐","dàcān","makan besar"],["星期一","xīngqīyī","Senin"],["星期二","xīngqī'èr","Selasa"],
+    ["星期三","xīngqīsān","Rabu"],["星期四","xīngqīsì","Kamis"],["星期五","xīngqīwǔ","Jumat"],
+    ["星期六","xīngqīliù","Sabtu"],["星期日","xīngqīrì","Minggu"],["年","nián","tahun"],["月","yuè","bulan"],
+    ["日","rì","tanggal / hari"],["今天","jīntiān","hari ini"],["明天","míngtiān","besok"],
+    ["明年","míngnián","tahun depan"],["今年","jīnnián","tahun ini"]
+  ]},
+  { name: "Batch 2", date: "5 Des 2026", words: [
+    ["出","chū","keluar"],["不同","bùtóng","berbeda"],["地址","dìzhǐ","alamat"],["傳真","chuánzhēn","faks"],
+    ["留言","liúyán","meninggalkan pesan"],["日期","rìqí","tanggal"],["時間","shíjiān","waktu"],["禮拜","lǐbài","minggu (pekan)"],
+    ["禮拜天","lǐbàitiān","hari Minggu"],["星期","xīngqí","minggu (pekan)"],["到","dào","sampai / ke"],["前天","qiántiān","kemarin lusa"],
+    ["後天","hòutiān","lusa"],["從","cóng","dari"],["從前","cóngqián","dulu"],["春","chūn","musim semi"],["夏","xià","musim panas"],
+    ["秋","qiū","musim gugur"],["冬","dōng","musim dingin"],["一會兒","yíhuìr","sebentar"],["不久","bùjiǔ","tidak lama lagi"],
+    ["剛剛","gānggāng","barusan"],["剛才","gāngcái","tadi"],["當然","dāngrán","tentu saja"],["自己","zìjǐ","sendiri"],["別人","biérén","orang lain"]
+  ]}
+  // { name: "Batch 3", date: "...", words: [ ["...","...","..."] ] },
+];
+
+/* Bagian dari kata di atas (tidak dihitung terpisah) */
+const PARTS = [
+  ["哪","nǎ","mana"],["國","guó","negara"],["人","rén","orang"],["電話","diànhuà","telepon"],["打","dǎ","main / memukul"],
+  ["號","hào","nomor / tanggal"],["號碼","hàomǎ","nomor"],["念","niàn","membaca"],["禮物","lǐwù","hadiah"],["天","tiān","hari"],["教","jiāo","mengajar"]
+];
+/* Kata bantu tambahan yang belum ada di daftar guru */
+const EXTRA = [
+  ["的","de","(partikel milik)"],["不","bù","tidak"],["在","zài","di / sedang"],["和","hé","dan"],["去","qù","pergi"],
+  ["什麼","shénme","apa"],["誰","shéi","siapa"],["好","hǎo","baik"],["了","le","(partikel selesai)"],
+  ["看","kàn","melihat / menjenguk"],["做","zuò","melakukan"],["要","yào","mau / akan"],["點","diǎn","jam (pukul)"],
+  ["她","tā","dia (perempuan)"],["男","nán","laki-laki"],["女","nǚ","perempuan"],["現在","xiànzài","sekarang"]
+];
+
+/* =====================================================================
+   SOAL — jawaban benar SELALU ditulis di pilihan pertama.
+   Urutan A/B/C/D diacak otomatis (sama untuk semua murid).
+   ===================================================================== */
+const SECTIONS = [
+ { group:"Listening 聽力", title:"Dengar kalimat, pilih gambar", zh:"看圖聽句", picOpts:true,
+   help:"Putar audio, lalu pilih gambar yang cocok dengan kalimat yang kamu dengar.",
+   items:[
+    { audio:"現在是冬天。", opts:["⛄","🌸","☀️","🍁"] },
+    { audio:"我爸爸在打網球。", opts:["🎾","🏃","🎤","📺"] },
+    { audio:"媽媽在聽音樂。", opts:["🎧","📞","💃","💻"] },
+    { audio:"我很喜歡春天。", opts:["🌸","⛄","🍁","☀️"] },
+    { audio:"弟弟在公園跑步。", opts:["🏃","🚶","💃","🎤"] }
+ ]},
+ { group:"Listening 聽力", title:"Dengar pertanyaan, pilih jawaban", zh:"聽問句選回答",
+   help:"Putar audio. Kamu akan mendengar satu pertanyaan. Pilih jawaban yang paling tepat.",
+   items:[
+    { audio:"你是哪國人？", opts:["我是日本人。","我很高興。","我在銀行工作。","我有兩個哥哥。"] },
+    { audio:"今天是幾月幾日？", opts:["十二月五日。","星期三。","在公園。","我很好。"] },
+    { audio:"請問，您是哪位？", opts:["我是你哥哥的同學。","我在公司。","我喜歡唱歌。","今天是我的生日。"] },
+    { audio:"你的生日是幾號？", opts:["三月十號。","我有生日禮物。","明年。","我是老師。"] },
+    { audio:"你們星期六有時間嗎？", opts:["有，我們都有時間。","是，他是老師。","他不是美國人。","我有電腦。"] },
+    { audio:"你的公司有傳真嗎？", opts:["有，我們公司有傳真。","有，我有兩個妹妹。","我不喜歡運動。","他是我同事。"] },
+    { audio:"後天是星期幾？", opts:["星期日。","今年。","一會兒。","三點。"] }
+ ]},
+ { group:"Listening 聽力", title:"Dengar dialog, jawab pertanyaan", zh:"聽對話回答問題",
+   help:"Putar audio dialog, lalu baca pertanyaannya dan pilih jawaban yang benar.",
+   groups:[
+    { audio:[["男","你明天有時間嗎？"],["女","明天我要工作，後天有時間。"],["男","好，後天我請你吃大餐。"]],
+      items:[{ stem:"他們什麼時間吃大餐？", opts:["後天","明天","今天","前天"] }]},
+    { audio:[["女","請問，你哥哥在嗎？"],["男","他不在，他剛剛出去了。你要留言嗎？"],["女","好，請他回電。"]],
+      items:[{ stem:"女的要哥哥做什麼？", opts:["回電","留言","出去","傳真"] }]},
+    { audio:[["男","你從前在哪國工作？"],["女","從前我在法國工作，今年我回台灣了。"],["男","你在台灣做什麼？"],["女","我在大學教法文。"]],
+      items:[{ stem:"女的從前在哪國工作？", opts:["法國","台灣","美國","日本"] },
+             { stem:"她今年在台灣做什麼？", opts:["在大學教法文","在公司工作","在大學念書","在法國教書"] }]},
+    { audio:[["女","你喜歡夏天嗎？"],["男","不喜歡，我喜歡秋天。我妹妹喜歡冬天。"]],
+      items:[{ stem:"誰喜歡冬天？", opts:["男的妹妹","男的","女的","男的哥哥"] },
+             { stem:"男的喜歡什麼？", opts:["秋天","夏天","冬天","春天"] }]},
+    { audio:[["男","剛才誰打電話？"],["女","你的同事。他的電話號碼是三五七八九。"]],
+      items:[{ stem:"剛才誰打電話？", opts:["男的同事","男的同學","男的媽媽","女的朋友"] }]},
+    { audio:[["女","今天是禮拜天，你也要工作嗎？"],["男","當然不工作！我要和朋友去公園散步。"]],
+      items:[{ stem:"男的今天做什麼？", opts:["和朋友去公園散步","去公司工作","打網球","看電視"] }]}
+ ]},
+ { group:"Membaca 閱讀", title:"Lihat gambar, pilih kalimat", zh:"看圖選句",
+   help:"Lihat gambarnya, lalu pilih kalimat yang paling cocok.",
+   items:[
+    { pic:"🍁", opts:["現在是秋天。","現在是春天。","現在是夏天。","現在是冬天。"] },
+    { pic:"📠", opts:["他在傳真。","他在打電話。","他在看電視。","他在唱歌。"] },
+    { pic:"🎂🎁", opts:["今天是我的生日。","今天我去銀行。","今天我在公司工作。","今天我打網球。"] },
+    { pic:"💃", opts:["妹妹在跳舞。","妹妹在唱歌。","妹妹在念書。","妹妹在跑步。"] },
+    { pic:"🏫", opts:["他們在小學念書。","他們在銀行工作。","他們在公園散步。","他們在吃大餐。"] },
+    { pic:"🚶‍♂️🚶‍♀️🌳", opts:["爸爸媽媽在公園散步。","爸爸媽媽在公園跑步。","爸爸媽媽在打網球。","爸爸媽媽在跳舞。"] },
+    { pic:"💻", opts:["我有電腦。","我有電視。","我有電話。","我有運動鞋。"] },
+    { pic:"👟", opts:["弟弟喜歡他的運動鞋。","弟弟喜歡他的電腦。","弟弟喜歡他的電視。","弟弟喜歡他的電話。"] }
+ ]},
+ { group:"Membaca 閱讀", title:"Pilih kata yang tepat", zh:"選詞填空",
+   help:"Pilih kata yang paling tepat untuk mengisi bagian ＿＿.",
+   items:[
+    { stem:"他＿＿美國回台灣。", opts:["從","到","在","也"] },
+    { stem:"星期一＿＿星期五，我都要工作。", opts:["到","從","和","也"] },
+    { stem:"他＿＿出去了，不在。", opts:["剛剛","明天","明年","後天"] },
+    { stem:"我只喜歡我＿＿的電腦，不喜歡別人的電腦。", opts:["自己","當然","不久","從前"] },
+    { stem:"A：你喜歡你的生日禮物嗎？\nB：＿＿喜歡！", opts:["當然","從前","剛才","不久"] },
+    { stem:"我和姐姐喜歡的運動＿＿：我喜歡跑步，她喜歡打網球。", opts:["不同","日期","時間","地址"] },
+    { stem:"請問，你們公司的＿＿是什麼？", opts:["地址","禮拜","前天","春天"] },
+    { stem:"他不在，你要不要＿＿？", opts:["留言","出","從前","剛才"] },
+    { stem:"＿＿是星期五，今天是星期日。", opts:["前天","後天","明天","明年"] },
+    { stem:"明天你有沒有＿＿？我請你吃大餐。", opts:["時間","日期","地址","傳真"] }
+ ]},
+ { group:"Membaca 閱讀", title:"Baca teks, jawab pertanyaan", zh:"短文閱讀",
+   help:"Baca teks atau tabel di bawah ini, lalu jawab pertanyaannya.",
+   groups:[
+    { text:"留言\n哥哥：\n剛才你的同事打電話，請你回電。他的電話號碼是二七八六五四三一。他的公司有傳真，傳真號碼是二七八六五四三二。\n妹妹　十二月五日　三點",
+      items:[
+        { stem:"留言的人是誰？", opts:["妹妹","哥哥","同事","媽媽"] },
+        { stem:"同事要哥哥做什麼？", opts:["回電","傳真","留言","出去"] },
+        { stem:"同事公司的傳真號碼是什麼？", opts:["二七八六五四三二","二七八六五四三一","二七八六五三四二","二八七六五四三二"] }
+      ]},
+    { table:{ title:"Tanggal ulang tahun keluarga", rows:[["爸爸","一月八日"],["媽媽","四月二十日"],["哥哥","七月三日"],["我","十月十日"]] },
+      items:[
+        { stem:"誰的生日在夏天？", opts:["哥哥","爸爸","媽媽","我"] },
+        { stem:"誰的生日在秋天？", opts:["我","爸爸","媽媽","哥哥"] }
+      ]},
+    { text:"我是日本人。從前我在日本的大學念書，今年我在台灣工作。我在一個銀行工作，我的同事都是台灣人。我很喜歡台灣的春天和秋天，不喜歡夏天。禮拜六我和同事去打網球，禮拜天我自己去公園散步。明年春天，我要回日本看媽媽和妹妹。",
+      items:[
+        { stem:"「我」從前在哪國念書？", opts:["日本","台灣","美國","法國"] },
+        { stem:"「我」今年做什麼？", opts:["在銀行工作","在大學念書","在小學教書","在公園工作"] },
+        { stem:"「我」不喜歡什麼？", opts:["台灣的夏天","台灣的春天","台灣的秋天","同事"] },
+        { stem:"禮拜天「我」做什麼？", opts:["自己去公園散步","和同事打網球","回日本","去銀行工作"] },
+        { stem:"「我」明年春天要做什麼？", opts:["回日本看媽媽和妹妹","去法國工作","在台灣念書","和同事打網球"] }
+      ]},
+    { text:"北電公司\n電話：二三四五六七八九\n傳真：二三四五六七八八\n工作時間：星期一到星期五\n星期六、星期日放假",
+      items:[
+        { stem:"北電公司星期幾放假？", opts:["星期六、星期日","星期一到星期五","星期五","星期三"] },
+        { stem:"北電公司的傳真號碼是什麼？", opts:["二三四五六七八八","二三四五六七八九","二三四五六七九八","二四三五六七八八"] }
+      ]}
+ ]}
+];
+
+/* =====================================================================
+   Tidak perlu diubah di bawah ini
+   ===================================================================== */
+const WA = "6281188078828", WA_SHOW = "0811-8807-8828", L = "ABCD";
+const SEC_PER_Q = 60, MAX_PLAY = 2, KEY = "han_tocfl_a1_v1", RESET_PIN = "2027";
+const ALL_VOCAB = BATCHES.flatMap(b => b.words.map(w => ({h:w[0],p:w[1],m:w[2]})));
+const DICT = new Set([...EXTRA, ...PARTS, ...BATCHES.flatMap(b=>b.words)].map(w=>w[0]));
+const MAXLEN = Math.max(...[...DICT].map(k=>k.length));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const zh = t => esc(t).replace(/\n/g, "<br>");
+function oovOf(text){ const out=[]; let i=0;
+  while(i<text.length){ if(!/\p{Script=Han}/u.test(text[i])){i++;continue;} let n=Math.min(MAXLEN,text.length-i);
+    for(;n>0;n--) if(DICT.has(text.substr(i,n))) break; if(n){i+=n;} else {out.push(text[i]); i++;} } return out; }
+
+SECTIONS.forEach((s,si) => { if (!s.groups) s.groups = [{items:s.items}]; s.no = si+1; s.groups.forEach((g,gi)=>g.gid=si+"_"+gi); });
+const Q = [];
+SECTIONS.forEach(s => s.groups.forEach(g => g.items.forEach(it => Q.push({...it, sec:s, group:g}))));
+const N = Q.length;
+function seeded(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function shuf(a, r){ for (let j=a.length-1;j>0;j--){ const x=Math.floor(r()*(j+1)); [a[j],a[x]]=[a[x],a[j]]; } return a; }
+const KEYS = shuf(Array.from({length: Math.ceil(N/4)*4}, (_,i)=>i%4), seeded(2027));
+Q.forEach((q,i) => { const o = shuf(q.opts.map((_,k)=>k).slice(1), seeded(4242 + i*7919)); o.splice(KEYS[i], 0, 0);
+  q.order = o; q.key = KEYS[i]; q.audioSrc = q.audio || q.group.audio || null; q.playKey = q.audio ? "q"+i : "g"+q.group.gid; });
+
+window.__oov = () => { const s = new Set(), add = t => oovOf(t).forEach(c=>s.add(c));
+  Q.forEach(q => { const a=q.audioSrc; if(a) (Array.isArray(a)?a.map(x=>x[1]):[a]).forEach(add);
+    if(q.stem) add(q.stem); if(!q.sec.picOpts) q.opts.forEach(add); if(q.group.text) add(q.group.text); if(q.group.table) q.group.table.rows.flat().forEach(add); });
+  return [...s].join(""); };
+
+const blank = () => ({name:"", started:false, startedAt:0, idx:0, answers:[], sel:null, plays:{}, deadline:0, result:null});
+let st = blank();
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === "object") st = Object.assign(blank(), v); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
+const app = document.getElementById("app");
+let view = "home";
+
+/* ---------- suara (Web Speech) ---------- */
+const TTS = "speechSynthesis" in window;
+let voice = null, voice2 = null;
+function pickVoices(){ if(!TTS) return; const vs = speechSynthesis.getVoices();
+  const zhv = vs.filter(v => /^zh|^cmn/i.test(v.lang) && !/HK|yue/i.test(v.lang));
+  const pref = [...zhv.filter(v=>/TW|Hant/i.test(v.lang)), ...zhv.filter(v=>!/TW|Hant/i.test(v.lang))];
+  voice = pref[0] || null; voice2 = pref.find(v => v !== voice) || null; }
+if (TTS){ pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+function speakAll(lines){
+  return lines.reduce((p,[who,t]) => p.then(() => new Promise(res => {
+    const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "zh-TW";
+    if (voice) u.voice = (who==="女" && voice2) ? voice2 : voice;
+    u.rate = 0.85; u.pitch = who==="男" ? 0.7 : who==="女" ? 1.3 : 1;
+    let done = false; const fin = () => { if(!done){ done = true; setTimeout(res, 450); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, 9000 + t.length*400);
+    speechSynthesis.speak(u); })), Promise.resolve());
+}
+
+/* ---------- layar awal ---------- */
+function home(){
+  view = "home";
+  if (st.result) return showResult();
+  const resume = st.started && st.idx < N;
+  app.innerHTML = `<div class="card">
+   <h1>Simulasi TOCFL A1 <span>華語文能力測驗</span></h1>
+   <p class="lead">Ujian latihan seperti TOCFL Band A: listening dan membaca, semua dalam aksara tradisional tanpa pinyin.</p>
+   <div class="facts"><div><b>${N}</b><small>soal</small></div><div><b>${N}</b><small>menit</small></div><div><b>${ALL_VOCAB.length}</b><small>kosakata</small></div></div>
+   <ul class="rules">
+    <li><b>⏱</b><span>Setiap soal punya waktu <b>1 menit</b>. Kalau waktu habis, otomatis lanjut.</span></li>
+    <li><b>→</b><span>Soal yang sudah lewat <b>tidak bisa dibuka lagi</b>.</span></li>
+    <li><b>🔊</b><span>Audio listening hanya bisa diputar <b>2 kali</b>. Nyalakan suara HP dan pakai earphone.</span></li>
+    <li><b>1×</b><span>Tes hanya bisa dikerjakan <b>satu kali</b>. Nilai langsung dikirim ke laoshi.</span></li>
+   </ul>
+   ${resume ? `<p class="lead"><b>${esc(st.name)}</b>, tesmu belum selesai. Lanjutkan dari soal ${st.idx+1}. Waktu soal tetap berjalan.</p>
+     <div class="stack"><button class="btn btn-red" id="go" type="button">Lanjutkan tes</button></div>` :
+   `<label class="lbl" for="nm">Nama kamu</label>
+   <input type="text" id="nm" placeholder="Tulis nama lengkap" autocomplete="name" value="${esc(st.name)}">
+   <div class="err" id="er"></div>
+   <div class="stack">
+    <button class="btn btn-ghost" id="ts" type="button">🔊 Tes suara dulu</button>
+    <button class="btn btn-red" id="go" type="button">Mulai ujian 開始</button>
+    <button class="btn btn-ghost" id="vb" type="button">Lihat daftar kosakata</button>
+   </div><div class="err" id="tsm"></div>`}
+  </div>`;
+  if (resume){ document.getElementById("go").onclick = () => { view = "q"; renderQ(); }; return; }
+  const go = () => { const v = document.getElementById("nm").value.trim();
+    if (v.length < 2){ document.getElementById("er").textContent = "Nama wajib diisi dulu ya."; return; }
+    st = blank(); st.name = v; st.started = true; st.startedAt = Date.now(); st.deadline = Date.now() + SEC_PER_Q*1000; save();
+    view = "q"; renderQ(); window.scrollTo(0,0); };
+  document.getElementById("go").onclick = go;
+  document.getElementById("nm").onkeydown = e => { if (e.key === "Enter") go(); };
+  document.getElementById("vb").onclick = vocab;
+  document.getElementById("ts").onclick = () => { const m = document.getElementById("tsm");
+    if (!TTS){ m.textContent = "Browser ini tidak bisa memutar suara. Buka tes di Google Chrome."; return; }
+    speechSynthesis.cancel(); speakAll([["", "你好，很高興認識你。"]]);
+    m.style.color = "var(--mute)"; m.textContent = voice ? "Kalau terdengar suara Mandarin, kamu siap mulai." : "Suara Mandarin mungkin tidak ada di HP ini. Kalau tidak terdengar, buka di Google Chrome."; };
+}
+
+function passageHTML(g){
+  if (g.table) return `<div class="passage"><span class="ttl">${esc(g.table.title)}</span><table>${g.table.rows.map(r=>`<tr><td>${zh(r[0])}</td><td>${zh(r[1])}</td></tr>`).join("")}</table></div>`;
+  if (g.text) return `<div class="passage">${zh(g.text)}</div>`;
+  return "";
+}
+
+/* ---------- soal ---------- */
+function renderQ(){
+  const q = Q[st.idx], pic = q.sec.picOpts;
+  app.innerHTML = `<div class="top"><span>Soal ${st.idx+1} / ${N}</span><span class="tm" id="tm"></span></div>
+  <div class="bar"><i id="tb"></i></div>
+  <div class="card">
+   <div class="sec">${esc(q.sec.group)} · Bagian ${q.sec.no} · ${esc(q.sec.title)} <span class="zhf">${q.sec.zh}</span></div>
+   <div class="help">${esc(q.sec.help)}</div>
+   ${q.audioSrc ? `<div class="audio"><button class="btn btn-red" id="play" type="button"></button><small id="pl"></small></div>` : ""}
+   ${passageHTML(q.group)}
+   ${q.pic ? `<div class="pic" role="img" aria-label="gambar soal">${q.pic}</div>` : ""}
+   <div class="qn">No. ${st.idx+1}</div>
+   ${q.stem ? `<div class="q">${zh(q.stem)}</div>` : ""}
+   <div class="opts ${pic?"picopts":""}">${q.order.map((k,i)=>`<button class="opt ${st.sel===i?"sel":""}" data-i="${i}" type="button"><span class="l">${L[i]}</span><span class="${pic?"emo":""}">${pic?q.opts[k]:zh(q.opts[k])}</span></button>`).join("")}</div>
+   <div class="stack" style="margin-top:18px"><button class="btn btn-red" id="ok" type="button" ${st.sel==null?"disabled":""}>${st.idx<N-1?"Jawab &amp; lanjut →":"Jawab &amp; selesai ✓"}</button></div>
+   <p class="note">Soal tidak bisa dibuka lagi setelah lanjut.</p>
+  </div>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => { st.sel = +b.dataset.i; save();
+    app.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === b)); document.getElementById("ok").disabled = false; });
+  document.getElementById("ok").onclick = () => { if (st.sel != null) commit(); };
+  if (q.audioSrc) setupPlay(q);
+  tick();
+}
+let playing = false;
+function setupPlay(q){
+  const btn = document.getElementById("play"), pl = document.getElementById("pl");
+  const upd = () => { const left = MAX_PLAY - (st.plays[q.playKey]||0);
+    btn.textContent = playing ? "🔊 Sedang diputar…" : (left > 0 ? `▶ Putar audio (sisa ${left}x)` : "Audio sudah diputar 2x");
+    btn.disabled = playing || left <= 0;
+    pl.textContent = !TTS ? "Browser ini tidak bisa memutar suara. Buka di Google Chrome." : (voice ? "" : "Kalau tidak terdengar suara, buka tes di Google Chrome.");
+  };
+  btn.onclick = () => { if (playing || (st.plays[q.playKey]||0) >= MAX_PLAY || !TTS) return;
+    st.plays[q.playKey] = (st.plays[q.playKey]||0) + 1; save(); playing = true; upd();
+    const lines = Array.isArray(q.audioSrc) ? q.audioSrc : [["", q.audioSrc]];
+    speechSynthesis.cancel(); speakAll(lines).then(() => { playing = false; if (view === "q" && Q[st.idx] === q) upd(); }); };
+  upd();
+}
+function commit(){
+  if (TTS) speechSynthesis.cancel(); playing = false;
+  st.answers[st.idx] = st.sel; st.idx++; st.sel = null; st.deadline = Date.now() + SEC_PER_Q*1000; save();
+  if (st.idx >= N) finish(); else { renderQ(); window.scrollTo(0,0); }
+}
+function tick(){
+  if (view !== "q") return;
+  const rem = Math.max(0, st.deadline - Date.now()), s = Math.ceil(rem/1000);
+  const tm = document.getElementById("tm"), tb = document.getElementById("tb");
+  if (tm){ tm.textContent = `⏱ 0:${String(s).padStart(2,"0")}`; tm.classList.toggle("low", s <= 10); }
+  if (tb){ tb.style.width = (rem/(SEC_PER_Q*1000)*100) + "%"; tb.classList.toggle("low", s <= 10); }
+  if (rem <= 0) commit();
+}
+setInterval(tick, 250);
+
+/* ---------- hasil ---------- */
+const LEVELS = [[85,"Siap untuk A1","太棒了！Hebat sekali!"],[70,"Hampir siap","很好！Bagus, terus latihan ya!"],
+  [50,"Perlu latihan","加油！Pelajari lagi kosakatanya."],[0,"Masih dasar","別放棄！Jangan menyerah, kita latihan lagi."]];
+function finish(){
+  view = "result";
+  const ok = i => st.answers[i] === Q[i].key;
+  const right = Q.filter((_,i)=>ok(i)).length, nilai = Math.round(right/N*100);
+  const part = pred => { const idx = Q.map((q,i)=>pred(q)?i:-1).filter(i=>i>=0); return {r: idx.filter(ok).length, n: idx.length}; };
+  const d = new Date().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+  st.result = { name: st.name, d, right, nilai,
+    li: part(q=>q.sec.group.startsWith("Listening")), re: part(q=>q.sec.group.startsWith("Membaca")),
+    parts: SECTIONS.map(s => ({no:s.no, title:s.title, zh:s.zh, ...part(q=>q.sec===s)})),
+    wrong: Q.map((_,i)=>ok(i)?null:i+1).filter(Boolean),
+    empty: Q.map((_,i)=>st.answers[i]==null?i+1:null).filter(Boolean),
+    sheet: Q.map((_,i)=>`${i+1}${st.answers[i]==null?"-":L[st.answers[i]]}`).join(" "),
+    mins: Math.max(1, Math.round((Date.now()-st.startedAt)/60000)) };
+  save(); showResult();
+}
+function showResult(){
+  view = "result";
+  const r = st.result, lv = LEVELS.find(l => r.nilai >= l[0]);
+  const msgTxt = `*HASIL SIMULASI TOCFL A1*\nNama: ${r.name}\nTanggal: ${r.d}\nBenar: ${r.right}/${N}\n*Nilai: ${r.nilai}* (${lv[1]})\nListening: ${r.li.r}/${r.li.n} | Membaca: ${r.re.r}/${r.re.n}\nPer bagian: ${r.parts.map(p=>`B${p.no} ${p.r}/${p.n}`).join(", ")}\nWaktu habis/kosong: ${r.empty.length?r.empty.join(", "):"tidak ada"}\nSalah no: ${r.wrong.length?r.wrong.join(", "):"tidak ada 🎉"}\nKosakata: ${ALL_VOCAB.length} kata · Waktu: ±${r.mins} menit\n\nJawaban murid:\n${r.sheet}`;
+  const col = r.nilai>=70 ? "var(--ok)" : r.nilai>=50 ? "var(--gold)" : "var(--bad)";
+  app.innerHTML = `<div class="card">
+   <div class="score"><div class="ring" style="background:conic-gradient(${col} ${r.nilai*3.6}deg,var(--line) 0)"><div><b>${r.nilai}</b><small>${r.right}/${N} benar</small></div></div>
+   <div class="msg"><b style="color:var(--ink)">${esc(r.name)}</b><br>${lv[2]}<br><span class="lvl">${lv[1]}</span></div></div>
+   <div class="facts"><div><b>${r.li.r}/${r.li.n}</b><small>Listening</small></div><div><b>${r.re.r}/${r.re.n}</b><small>Membaca</small></div><div><b>${r.mins}</b><small>menit</small></div></div>
+   <div class="wrong">
+    ${r.parts.map(p=>`<div class="bd"><div class="bar"><i style="width:${p.r/p.n*100}%"></i></div><b>${p.r}/${p.n}</b><small>Bagian ${p.no} · ${esc(p.title)} <span class="zhf">${p.zh}</span></small></div>`).join("")}
+    <div style="margin-top:10px"><b>Nomor yang salah:</b> ${r.wrong.length?r.wrong.join(", "):"tidak ada 🎉"}</div>
+   </div>
+   <div class="stack">
+    <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Kirim nilai ke WhatsApp laoshi</a>
+    <button class="btn btn-ghost" id="cp" type="button">Salin hasil (cadangan)</button>
+   </div>
+   <p class="note">Tekan tombol hijau, lalu tekan <b>Kirim</b> di WhatsApp.<br>Kalau WhatsApp tidak terbuka, tekan "Salin hasil" lalu kirim manual ke <b>${WA_SHOW}</b>.<br>Tes ini sudah selesai dan tidak bisa diulang.</p>
+   <details class="note" style="margin-top:16px;text-align:left"><summary>Khusus guru: buka ulang tes di HP ini</summary>
+    <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="pin" inputmode="numeric" placeholder="PIN guru" style="padding:8px 10px;font-size:14px"><button class="btn btn-ghost" id="rs" type="button" style="width:auto;padding:8px 14px;font-size:14px">Reset</button></div>
+    <div class="err" id="rsm"></div></details>
+  </div>`;
+  document.getElementById("wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(msgTxt)}`;
+  document.getElementById("cp").onclick = async e => { try{ await navigator.clipboard.writeText(msgTxt); e.target.textContent = "Tersalin ✓"; }catch(_){ e.target.textContent = "Gagal menyalin – kirim screenshot saja"; } };
+  document.getElementById("rs").onclick = () => { if (document.getElementById("pin").value.trim() !== RESET_PIN){ document.getElementById("rsm").textContent = "PIN salah."; return; }
+    st = blank(); save(); home(); window.scrollTo(0,0); };
+  window.scrollTo(0,0);
+}
+
+function vocab(){
+  view = "vocab";
+  const cell = (h,p,m,cls="") => `<div class="v ${cls}"><div class="h">${h}</div><div class="p">${esc(p)}</div><div class="m">${esc(m)}</div></div>`;
+  app.innerHTML = `<div class="card">
+   <h1>Daftar kosakata <span>生詞</span></h1>
+   <div class="facts"><div><b>${ALL_VOCAB.length}</b><small>total kata</small></div><div><b>${BATCHES.length}</b><small>batch</small></div><div><b>${BATCHES[BATCHES.length-1].words.length}</b><small>kata baru</small></div></div>
+   ${BATCHES.slice().reverse().map(b=>`<h3>${esc(b.name)} · ${esc(b.date)} · ${b.words.length} kata</h3><div class="vocab-grid">${b.words.map(w=>cell(...w)).join("")}</div>`).join("")}
+   <h3>Kata bantu tambahan</h3><p class="help">Kata kecil ini belum ada di daftar, tapi dipakai supaya kalimatnya lengkap.</p>
+   <div class="vocab-grid">${EXTRA.map(w=>cell(...w,"extra")).join("")}</div>
+   <div class="stack" style="margin-top:18px"><button class="btn btn-red" id="bk" type="button">← Kembali</button></div></div>`;
+  document.getElementById("bk").onclick = () => { home(); window.scrollTo(0,0); };
+  window.scrollTo(0,0);
+}
+
+home();
+</script>
+
+</body></html>
