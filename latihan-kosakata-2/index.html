@@ -244,12 +244,12 @@ function start(){
    <span class="sec">Latihan Kosakata 2 · 詞彙</span>
    <h1>Latihan Kosakata 2 <span>生詞</span></h1>
    <p class="lead">Latihan baru dari semua kosakata yang sudah diberikan laoshi, dengan jenis soal yang berbeda dari kuis hafalan sebelumnya. Semua kata pasti keluar, sebagian keluar 2x.</p>
-   <div class="facts"><div><b>${TOTAL}</b><small>total kosakata</small></div><div><b>${N_Q}</b><small>soal</small></div><div><b>${SEC_PER_Q} dtk</b><small>per soal</small></div><div><b>1x</b><small>percobaan</small></div></div>
+   <div class="facts"><div><b>${TOTAL}</b><small>total kosakata</small></div><div><b>${N_Q}</b><small>soal</small></div><div><b>${SEC_PER_Q} dtk</b><small>per soal</small></div><div><b>Bebas</b><small>boleh diulang</small></div></div>
    <ul class="rules">
      <li><b>1</b><span>Ada <b>${N_Q} soal</b> dari ${TOTAL} kosakata: pinyin → hanzi, arti → pinyin, dan hanzi → arti.</span></li>
      <li><b>2</b><span>Waktu <b>${SEC_PER_Q} detik</b> per soal. Kalau waktu habis, soal dianggap salah dan lanjut otomatis.</span></li>
      <li><b>3</b><span>Tidak bisa kembali ke soal sebelumnya.</span></li>
-     <li><b>4</b><span>Hanya <b>1x percobaan</b>. Jangan refresh atau tutup halaman: soal yang sedang dikerjakan akan dihitung salah.</span></li>
+     <li><b>4</b><span>Boleh dikerjakan <b>berkali-kali</b>, soal diacak ulang setiap kali. Jangan refresh di tengah kuis: soal yang sedang dikerjakan akan dihitung salah.</span></li>
    </ul>
    <label class="lbl" for="nm">Nama kamu</label>
    <input type="text" id="nm" autocomplete="name" placeholder="Tulis nama lengkap">
@@ -308,14 +308,13 @@ function result(){
     <div class="stack">
       <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}">Kirim nilai ke WhatsApp laoshi</a>
       <button class="btn btn-ghost" id="cp">Salin hasil</button>
+      <button class="btn btn-red" id="again">Coba lagi (soal diacak ulang)</button>
     </div>
     ${wrong.length?`<h3>Kata yang perlu dihafal lagi (${wrong.length})</h3><div class="vocab-grid">${wrong.map(w=>`<div class="v"><div class="h">${esc(w.h)}</div><div class="p">${esc(w.p)}</div><div class="m">${esc(w.m)}</div></div>`).join("")}</div>`:""}
-    <p class="note">Kuis ini hanya bisa dikerjakan 1x. <button class="lnk" id="rsb">Reset (guru)</button></p>
-    <div id="rsx" hidden><input type="text" id="pin" inputmode="numeric" placeholder="PIN guru"><div class="err" id="rsm"></div><button class="btn btn-ghost" id="rs">Reset kuis di perangkat ini</button></div>
+    </div>
   </div>`;
   cp.onclick = async () => { try { await navigator.clipboard.writeText(text); cp.textContent="Tersalin ✓"; } catch(e){ prompt("Salin teks ini:", text); } };
-  rsb.onclick = () => { rsx.hidden = !rsx.hidden; };
-  rs.onclick = () => { if (pin.value.trim()!==RESET_PIN){ rsm.textContent="PIN salah."; return; } localStorage.removeItem(KEY); st=null; start(); };
+  again.onclick = () => { try{localStorage.removeItem(KEY);}catch(e){} const name = st.name; st = { name, qs:build(), ans:[], cur:0, t0:Date.now(), finished:false }; save(); ask(); window.scrollTo({top:0}); };
   window.scrollTo({top:0});
 }
 start();
