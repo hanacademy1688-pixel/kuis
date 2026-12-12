@@ -76,6 +76,10 @@ table.lb{width:100%;border-collapse:collapse;font-size:15px}
 .lb tr.me td{background:#eef8fb}
 .lb .medal{font-size:18px}
 .muted{color:var(--mute);font-size:13px}
+.audio{display:grid;justify-items:center;gap:8px;background:var(--bg);border-radius:16px;padding:20px 12px;margin-bottom:16px}
+.play{width:84px;height:84px;border-radius:50%;border:0;background:var(--b);color:#fff;font-size:36px;cursor:pointer;box-shadow:0 4px 0 var(--bd)}
+.play[disabled]{opacity:.4;cursor:not-allowed}
+.reveal{font-size:20px;font-weight:800;color:var(--bd)}
 </style>
 </head>
 <body>
@@ -92,8 +96,9 @@ const K = JSON.parse(decodeURIComponent(escape(atob(_k))).split("").reverse().jo
 const SECS = {
   A:{zh:"一、词义选择", id:"A. Arti kata", help:"这个印尼语词是什么意思？"},
   B:{zh:"二、选择印尼语", id:"B. Pilih kata Indonesia", help:"哪个印尼语词是这个意思？"},
-  C:{zh:"三、排列句子", id:"C. Susun kata", help:"把词语排成正确的印尼语句子。"},
-  D:{zh:"四、阅读理解", id:"D. Membaca", help:"读对话，然后选择正确答案。"}
+  C:{zh:"三、听力", id:"C. Listening", help:"听录音，选择正确的意思。每题最多听 3 次。"},
+  D:{zh:"四、排列句子", id:"D. Susun kata", help:"把词语排成正确的印尼语句子。"},
+  E:{zh:"五、阅读理解", id:"E. Membaca", help:"读对话，然后选择正确答案。"}
 };
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -127,8 +132,8 @@ function home() {
   app.innerHTML = `
   <div class="card">
    <h1>印尼语练习：工厂用语 1</h1>
-   <p class="lead">Latihan Bahasa Indonesia untuk pabrik. 先写你的名字，然后开始。可以多次练习，排行榜显示每人最高分。</p>
-   <div class="facts"><div><b>${Q.length}</b><small>题</small></div><div><b>4</b><small>部分</small></div><div><b>${VOCAB.length}</b><small>个词</small></div><div><b>∞</b><small>不限时</small></div></div>
+   <p class="lead">Latihan Bahasa Indonesia untuk pabrik. 先写你的名字，然后开始。有听力题，请打开手机声音。可以多次练习，排行榜显示每人最高分。</p>
+   <div class="facts"><div><b>${Q.length}</b><small>题</small></div><div><b>5</b><small>部分</small></div><div><b>🔊</b><small>有听力</small></div><div><b>∞</b><small>不限时</small></div></div>
    <label for="nm">你的名字 / Nama</label>
    <input id="nm" type="text" maxlength="40" autocomplete="name" placeholder="例如：Wang Lei">
    <div class="err" id="er"></div>
@@ -141,12 +146,20 @@ function home() {
     const n = nm.value.trim().replace(/\s+/g, " ");
     if (n.length < 2) { document.getElementById("er").textContent = "请写你的名字。"; return; }
     try { localStorage.setItem("ha_nama", n); } catch(e) {}
-    st = { nama: n, i: 0, a: Q.map(q => q.s === "C" ? [] : -1), done: false };
+    st = { nama: n, i: 0, a: Q.map(q => q.s === "D" ? [] : -1), pl: {}, rv: {}, done: false };
     save(); show();
   };
   leaderboard(document.getElementById("lb"));
 }
 
+let VOICE = null;
+function pickVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; VOICE = vs.find(v => /^(id|in)[-_]/i.test(v.lang)) || null; }
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t) {
+  if (!window.speechSynthesis) { alert("这个浏览器不能播放声音，请用 Chrome 打开。"); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t);
+  u.lang = VOICE ? VOICE.lang : "id-ID"; if (VOICE) u.voice = VOICE; u.rate = 0.85; speechSynthesis.speak(u);
+}
 function answered(i) { const a = st.a[i]; return Array.isArray(a) ? a.length === Q[i].o.length : a >= 0; }
 
 function show() {
@@ -154,9 +167,13 @@ function show() {
   const done = st.a.filter((_, j) => answered(j)).length;
   let body = "";
   if (q.s === "A") body = `<div class="prompt">${esc(q.p)}</div>`;
-  else if (q.s === "B" || q.s === "C") body = `<div class="prompt zh">${esc(q.p)}</div>`;
+  else if (q.s === "B" || q.s === "D") body = `<div class="prompt zh">${esc(q.p)}</div>`;
+  else if (q.s === "C") { const left = 3 - (st.pl[i]||0);
+    body = `<div class="audio"><button class="play" id="play" ${left<=0?"disabled":""}>🔊</button>
+      <div class="muted" id="pl">${left>0 ? "点击播放 · 还可以听 "+left+" 次" : "已经听了 3 次"}</div>
+      ${st.rv[i] ? `<div class="reveal">${esc(q.a)}</div>` : `<button class="mini" id="rv">听不到声音？显示文字</button>`}</div>`; }
   else body = `<div class="passage">${P[q.t].map(l => { const k = l.indexOf(":"); return `<p><b>${esc(l.slice(0,k))}:</b>${esc(l.slice(k+1))}</p>`; }).join("")}</div><div class="q">${esc(q.p)}</div>`;
-  if (q.s === "C") {
+  if (q.s === "D") {
     const used = st.a[i];
     body += `<div class="ans" id="ans">${used.map((t,k) => `<button class="tile" data-k="${k}">${esc(q.o[t])}</button>`).join("")}</div>
       <div class="tiles">${q.o.map((w,t) => `<button class="tile${used.includes(t)?" used":""}" data-t="${t}">${esc(w)}</button>`).join("")}</div>
@@ -174,12 +191,17 @@ function show() {
      <button class="btn btn-b" id="nx">${i===n-1?"交卷":"下一题"}</button></div>
     <div class="dots">${Q.map((_,j) => `<button class="${answered(j)?"done":""}${j===i?" cur":""}" data-j="${j}">${j+1}</button>`).join("")}</div>
   </div>`;
-  if (q.s === "C") {
+  if (q.s === "D") {
     app.querySelectorAll(".tiles .tile").forEach(b => b.onclick = () => { st.a[i].push(+b.dataset.t); save(); show(); });
     app.querySelectorAll("#ans .tile").forEach(b => b.onclick = () => { st.a[i].splice(+b.dataset.k, 1); save(); show(); });
     document.getElementById("clr").onclick = () => { st.a[i] = []; save(); show(); };
   } else {
     app.querySelectorAll(".opt").forEach(b => b.onclick = () => { st.a[i] = +b.dataset.k; save(); show(); });
+  }
+  if (q.s === "C") {
+    document.getElementById("play").onclick = () => { if ((st.pl[i]||0) >= 3) return; st.pl[i] = (st.pl[i]||0) + 1; save(); speak(q.a); const l = 3 - st.pl[i];
+      document.getElementById("pl").textContent = l > 0 ? "还可以听 " + l + " 次" : "已经听了 3 次"; if (l <= 0) document.getElementById("play").disabled = true; };
+    const rv = document.getElementById("rv"); if (rv) rv.onclick = () => { if (!confirm("显示文字后，老师会看到你这题看了文字。确定吗？")) return; st.rv[i] = true; save(); show(); };
   }
   document.getElementById("pv").onclick = () => { st.i--; save(); show(); };
   document.getElementById("nx").onclick = () => {
@@ -192,8 +214,8 @@ function show() {
 }
 
 function grade() {
-  const ans = Q.map((q,i) => q.s === "C" ? st.a[i].map(t => q.o[t]).join(" ") : (st.a[i] >= 0 ? "ABCD"[st.a[i]] : "-"));
-  const ok = Q.map((q,i) => q.s === "C" ? ans[i] === K[i] : String(st.a[i]) === K[i]);
+  const ans = Q.map((q,i) => q.s === "D" ? st.a[i].map(t => q.o[t]).join(" ") : (st.a[i] >= 0 ? "ABCD"[st.a[i]] : "-"));
+  const ok = Q.map((q,i) => q.s === "D" ? ans[i] === K[i] : String(st.a[i]) === K[i]);
   const per = {};
   for (const s in SECS) { const idx = Q.map((q,i)=>i).filter(i => Q[i].s === s); per[s] = [idx.filter(i => ok[i]).length, idx.length]; }
   return { ans, ok, per, skor: ok.filter(Boolean).length, salah: ok.map((v,i) => v ? 0 : i+1).filter(Boolean) };
@@ -209,7 +231,8 @@ async function finish() {
     `Nilai: ${g.skor}/${n} (${pct})`,
     ...Object.keys(SECS).map(s => `${SECS[s].id}: ${g.per[s][0]}/${g.per[s][1]}`),
     "Salah no: " + (g.salah.length ? g.salah.join(", ") : "tidak ada"),
-    "Jawaban: " + g.ans.map((a,i) => `${i+1}${Q[i].s==="C" ? ":"+a+";" : a}`).join(" ")
+    ...(Object.keys(st.rv||{}).length ? ["Listening lihat teks: no. " + Object.keys(st.rv).map(x => +x+1).join(", ")] : []),
+    "Jawaban: " + g.ans.map((a,i) => `${i+1}${Q[i].s==="D" ? ":"+a+";" : a}`).join(" ")
   ].join("\n");
   app.innerHTML = `<div class="card">
     <div class="score">
@@ -231,7 +254,7 @@ async function finish() {
   try {
     if (!st.saved) {
       await HA_DB.simpan({ kuis: KUIS_ID, nama: st.nama, skor: g.skor, total: n,
-        bagian: JSON.stringify(g.per), salah: JSON.stringify(g.salah), jawaban: JSON.stringify(g.ans), waktu: new Date() });
+        bagian: JSON.stringify({...g.per, lihat: Object.keys(st.rv||{}).map(x => +x+1)}), salah: JSON.stringify(g.salah), jawaban: JSON.stringify(g.ans), waktu: new Date() });
       st.saved = true; save();
     }
     sv.textContent = "✓ 已保存到排行榜";

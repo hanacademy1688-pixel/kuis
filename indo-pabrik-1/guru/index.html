@@ -54,7 +54,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--bd)}
 <script>
 const PIN = "2027";
 const K = JSON.parse(decodeURIComponent(escape(atob(_k))).split("").reverse().join(""));
-const SEC = {A:"A. Arti kata",B:"B. Pilih kata Indonesia",C:"C. Susun kata",D:"D. Membaca"};
+const SEC = {A:"A. Arti kata",B:"B. Pilih kata Indonesia",C:"C. Listening",D:"D. Susun kata",E:"E. Membaca"};
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let rows = [], mode = "pertama", filt = "semua";
@@ -86,9 +86,9 @@ function pick() {
   }
   return Object.values(by);
 }
-const optText = (q, a) => { if (q.s === "C") return a || "(kosong)"; const k = "ABCD".indexOf(a); return k < 0 ? "(tidak dijawab)" : a + ". " + q.o[k]; };
-const keyText = (q, i) => q.s === "C" ? K[i] : "ABCD"[+K[i]] + ". " + q.o[+K[i]];
-const right = (q, i, a) => q.s === "C" ? a === K[i] : a === "ABCD"[+K[i]];
+const optText = (q, a) => { if (q.s === "D") return a || "(kosong)"; const k = "ABCD".indexOf(a); return k < 0 ? "(tidak dijawab)" : a + ". " + q.o[k]; };
+const keyText = (q, i) => q.s === "D" ? K[i] : "ABCD"[+K[i]] + ". " + q.o[+K[i]];
+const right = (q, i, a) => q.s === "D" ? a === K[i] : a === "ABCD"[+K[i]];
 
 function render() {
   const data = pick(), n = data.length, T = Q.length;
@@ -105,7 +105,7 @@ function render() {
     return { i, q, w, c };
   });
   const list = stat.filter(x => filt === "semua" || x.q.s === filt).filter(x => x.w > 0).sort((a,b) => b.w - a.w || a.i - b.i);
-  const qText = q => q.s === "D" ? `<span class="small">[Teks ${q.t+1}]</span> ${esc(q.p)}` : esc(q.p);
+  const qText = q => q.s === "E" ? `<span class="small">[Bacaan]</span> ${esc(q.p)}` : q.s === "C" ? `🔊 “${esc(q.a)}”` : esc(q.p);
   app.innerHTML = head + `
   <div class="card"><div class="kpi">
     <div><b>${n}</b><small>murid${mode==="semua"?" (pengerjaan)":""}</small></div>
@@ -126,7 +126,7 @@ function render() {
   </div>
   <div class="card"><h2>Nilai per murid</h2>
     <table><tr><th>Nama</th><th>Salah no.</th><th style="text-align:right">Nilai</th></tr>
-    ${data.slice().sort((a,b) => b.skor - a.skor).map(r => `<tr><td>${esc(r.nama)}<div class="small">${r.waktu.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}</div></td><td class="small">${JSON.parse(r.salah||"[]").join(", ") || "–"}</td><td class="n">${r.skor}/${r.total}</td></tr>`).join("")}</table>
+    ${data.slice().sort((a,b) => b.skor - a.skor).map(r => `<tr><td>${esc(r.nama)}<div class="small">${r.waktu.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}</div></td><td class="small">${JSON.parse(r.salah||"[]").join(", ") || "–"}${(JSON.parse(r.bagian||"{}").lihat||[]).length ? "<br>Lihat teks listening: " + JSON.parse(r.bagian).lihat.join(", ") : ""}</td><td class="n">${r.skor}/${r.total}</td></tr>`).join("")}</table>
   </div>
   <div class="card"><details><summary>Kunci jawaban lengkap</summary><table style="margin-top:8px">
     ${Q.map((q,i) => `<tr><td class="small">${i+1}</td><td>${qText(q)}</td><td class="key">${esc(keyText(q,i))}</td></tr>`).join("")}</table></details>

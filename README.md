@@ -9,4 +9,4 @@ Halaman kuis latihan untuk murid Han Academy.
 - Latihan Kosakata 2 (200 soal, 156 kata, boleh diulang): /latihan-kosakata-2/
 - Latihan Kosakata Di Kantor + Membaca HSK (82 soal): /kantor/
 - Latihan Perkenalan & Jual Beli (40 soal: dengar kata, dengar kalimat, menyusun kalimat): /perkenalan-jual-beli/
-- Latihan Bahasa Indonesia Pabrik 1 untuk murid China (65 soal, versi Mandarin, peringkat): /indo-pabrik-1/ · halaman guru (analisis kesalahan, PIN): /indo-pabrik-1/guru/
+- Latihan Bahasa Indonesia Pabrik 1 untuk murid China (40 soal dengan listening, versi Mandarin, peringkat): /indo-pabrik-1/ · halaman guru (analisis kesalahan, PIN): /indo-pabrik-1/guru/
