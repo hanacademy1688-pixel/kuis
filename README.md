@@ -12,4 +12,5 @@ Halaman kuis latihan untuk murid Han Academy.
 - Latihan Perkenalan & Jual Beli (40 soal: dengar kata, dengar kalimat, menyusun kalimat): /perkenalan-jual-beli/
 - Latihan Bahasa Indonesia Pabrik 1 untuk murid China (40 soal dengan listening, versi Mandarin, peringkat): /indo-pabrik-1/ · halaman guru (analisis kesalahan, PIN): /indo-pabrik-1/guru/
 - Permainan Kelompok 5W1H (25 murid, 5 kelompok, kata acak): /permainan-5w1h/ · layar guru: /permainan-5w1h/guru/
+- Permainan Kosakata Perkenalan 认识你 (19 kata, 3 babak: tebak pinyin, tebak arti, cocokkan kartu): /permainan-perkenalan/
 - Latihan Ke Supermarket 去超市 (50 soal: 听力 18 + 阅读 32, 1x percobaan): /supermarket/
