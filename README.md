@@ -14,3 +14,4 @@ Halaman kuis latihan untuk murid Han Academy.
 - Permainan Kelompok 5W1H (25 murid, 5 kelompok, kata acak): /permainan-5w1h/ · layar guru: /permainan-5w1h/guru/
 - Permainan Kosakata Perkenalan 认识你 (19 kata, 3 babak: tebak pinyin, tebak arti, cocokkan kartu): /permainan-perkenalan/
 - Latihan Ke Supermarket 去超市 (50 soal: 听力 18 + 阅读 32, 1x percobaan): /supermarket/
+- Latihan HSK Kelas Privat Aini (77 soal: kosakata, isian, kalimat, jawaban, kosakata baru, susun kalimat): /aini/
