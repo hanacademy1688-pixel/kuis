@@ -15,3 +15,4 @@ Halaman kuis latihan untuk murid Han Academy.
 - Permainan Kosakata Perkenalan 认识你 (19 kata, 3 babak: tebak pinyin, tebak arti, cocokkan kartu): /permainan-perkenalan/
 - Latihan Ke Supermarket 去超市 (50 soal: 听力 18 + 阅读 32, 1x percobaan): /supermarket/
 - Latihan HSK Kelas Privat Aini (77 soal: kosakata, isian, kalimat, jawaban, kosakata baru, susun kalimat): /aini/
+- Next untuk Aini (32 soal: susun kata 20 + baca teks lalu susun jawaban 12): /next-aini/
