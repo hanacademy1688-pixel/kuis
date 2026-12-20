@@ -127,7 +127,7 @@ Object.values(cells).forEach(d=>{if(d.classList.contains("on")){const s=document
 const inputs={};
 ["A","D"].forEach(dir=>{E.filter(e=>e.d==dir).forEach(e=>{
  const w=document.createElement("label");w.className="clue";
- w.innerHTML=`<div class="qq"><b>${e.n}.</b>${e.q} <small>(${e.a.length} huruf)</small></div>`;
+ w.innerHTML=`<div class="qq"><b>${e.n}.</b>${e.q}</div>`;
  const inp=document.createElement("input");inp.maxLength=e.a.length;inp.autocomplete="off";inp.setAttribute("autocapitalize","characters");inp.spellcheck=false;
  inp.value=st.ans[id(e)]||"";
  inp.addEventListener("input",()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,e.a.length);st.ans[id(e)]=inp.value;save();draw();hl(e)});
