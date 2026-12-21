@@ -154,7 +154,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const fmt = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const shuf = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const isTF = q => q.o.length===2;
-let st = null, timer = null, left = 0, total = 20, plays = 0;
+let st = null, plays = 0;
 try { st = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} };
 
@@ -181,7 +181,7 @@ function start(){
    <ul class="rules">
      <li><b>1</b><span><b>听力</b>: dengar kata dan dengar kalimat. Audio bisa diputar maksimal <b>${MAXPLAY}x</b>.</span></li>
      <li><b>2</b><span><b>阅读</b>: baca tulisan (pilih pinyin), arti kosakata, isi titik-titik (选词填空), dan baca percakapan.</span></li>
-     <li><b>3</b><span>Setiap soal ada batas waktu. Kalau habis, soal dianggap salah dan lanjut otomatis. Tidak bisa kembali ke soal sebelumnya.</span></li>
+     <li><b>3</b><span><b>Tidak ada batas waktu</b>, kerjakan dengan tenang. Tidak bisa kembali ke soal sebelumnya.</span></li>
      <li><b>4</b><span>Hanya <b>1x percobaan</b>. Jangan refresh atau tutup halaman: soal yang sedang dikerjakan akan dihitung salah.</span></li>
      <li><b>5</b><span>Di akhir, tekan tombol <b>Kirim ke WhatsApp laoshi</b>.</span></li>
    </ul>
@@ -215,9 +215,8 @@ function ask(){
     const txt = tf ? (o==="对" ? "✓ 对 (benar)" : "✗ 错 (salah)") : o;
     return `<button class="opt" data-k="${k}"><span class="l">${"ABCD"[j]}</span><span class="tx ${tf?"":"zhf"} ${!tf && o.length<=5?"big":""}">${esc(txt)}</span></button>`; }).join("");
   app.innerHTML = `<div class="card">
-    <div class="top"><span>Soal <b>${st.cur+1}</b> / ${N}</span><span class="tm" id="tm">${fmt(part.sec)}</span></div>
+    <div class="top"><span>Soal <b>${st.cur+1}</b> / ${N}</span></div>
     <div class="bar"><i style="width:${st.cur/N*100}%"></i></div>
-    <div class="bar tbar"><i id="tb" style="width:100%"></i></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="sec">${part.label} · ${part.sub}</span>${(q.p==="R3"||q.p==="R4")?`<button class="pill" id="pyb" aria-pressed="${st.py}">Pinyin</button>`:""}</div>
     ${first?`<div class="help" style="margin-top:6px">📌 Bagian baru: ${esc(part.sub)}</div>`:""}
     <div class="qn">${part.ask}</div>
@@ -225,19 +224,15 @@ function ask(){
     <div class="opts" id="op">${optHtml}</div>
   </div>`;
   op.onclick = e => { const b = e.target.closest(".opt"); if (b) pick(+b.dataset.k); };
-  if (window.pyb) pyb.onclick = () => { st.py = !st.py; save(); const l = left; ask(); left = l; tick(); };
+  if (window.pyb) pyb.onclick = () => { st.py = !st.py; save(); ask(); };
   if (listen) {
     plays = st.plays && st.plays[qi] || 0;
     const upd = () => { plc.textContent = plays>=MAXPLAY ? "Audio sudah diputar "+MAXPLAY+"x" : `Sisa putar: ${MAXPLAY-plays}x`; pl.disabled = plays>=MAXPLAY; };
     pl.onclick = () => { if (plays>=MAXPLAY) return; plays++; st.plays = st.plays||{}; st.plays[qi] = plays; save(); say(q.a); upd(); };
     upd(); if (plays===0) pl.onclick();
   }
-  left = part.sec; total = part.sec; clearInterval(timer);
-  timer = setInterval(() => { left--; tick(); if (left<=0) pick(-1); }, 1000);
 }
-function tick(){ if (!window.tm) return; tm.textContent = fmt(Math.max(0,left)); tm.classList.toggle("low", left<=5);
-  tb.style.width = Math.max(0,left)/total*100+"%"; tb.classList.toggle("low", left<=5); }
-function pick(k){ clearInterval(timer); try{ speechSynthesis.cancel(); }catch(e){} st.ans[st.order[st.cur]] = k; st.cur++; save(); if (st.cur >= N) done(); else ask(); }
+function pick(k){ try{ speechSynthesis.cancel(); }catch(e){} st.ans[st.order[st.cur]] = k; st.cur++; save(); if (st.cur >= N) done(); else ask(); }
 
 function done(){ st.finished = true; st.t1 = Date.now(); save(); result(); }
 function result(){
@@ -252,7 +247,7 @@ function result(){
   const ansTxt = PARTS.map(s => s.id+": "+Q.map((_,i)=>i).filter(i=>Q[i].p===s.id).map(i=>`${i+1}${st.ans[i]>=0?"ABCD"[st.ans[i]]:"-"}`).join(" ")).join("\n");
   const msg = pct>=90 ? "Luar biasa! 太棒了！" : pct>=70 ? "Bagus! Ulangi lagi bagian yang masih salah. 加油！" : "Terus berlatih ya. Pelajari lagi kosakatanya. 加油！";
   const col = pct>=70 ? "var(--ok)" : pct>=50 ? "#d9a400" : "var(--bad)";
-  const text = `*Latihan Ke Supermarket 去超市 – Han Academy*\nNama: ${st.name}\nNilai: ${pct}/100 (benar ${right} dari ${N} soal)\n听力: ${lo}/${lt} · 阅读: ${ro}/${rt}\n${bySec.map(([s,o,t])=>`${s.label} (${s.sub}): ${o}/${t}`).join("\n")}\nNomor salah (sesuai kunci): ${wrongNo.length?wrongNo.join(", "):"tidak ada"}\nWaktu habis: ${timeout} soal · Lama mengerjakan: ±${mins} menit\n\nJawaban (nomor & huruf sesuai kunci, - = waktu habis):\n${ansTxt}`;
+  const text = `*Latihan Ke Supermarket 去超市 – Han Academy*\nNama: ${st.name}\nNilai: ${pct}/100 (benar ${right} dari ${N} soal)\n听力: ${lo}/${lt} · 阅读: ${ro}/${rt}\n${bySec.map(([s,o,t])=>`${s.label} (${s.sub}): ${o}/${t}`).join("\n")}\nNomor salah (sesuai kunci): ${wrongNo.length?wrongNo.join(", "):"tidak ada"}\nTerlewat (halaman ditutup/refresh): ${timeout} soal · Lama mengerjakan: ±${mins} menit\n\nJawaban (nomor & huruf sesuai kunci, - = terlewat):\n${ansTxt}`;
   app.innerHTML = `<div class="card">
     <div class="score"><div class="ring" style="background:conic-gradient(${col} ${pct*3.6}deg,var(--line) 0)"><div><b>${pct}</b><small>dari 100</small></div></div>
      <div class="msg"><b>${esc(st.name)}</b> benar <b>${right}</b> dari <b>${N}</b> soal.</div>
