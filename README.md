@@ -4,6 +4,7 @@ Halaman kuis latihan untuk murid Han Academy.
 
 - Kuis Listening Perkenalan: /perkenalan/
 - Simulasi Ujian TOCFL A1 (50 soal): /tocfl-a1/
+- Simulasi Ujian TOCFL A1 Paket 2 (50 soal baru): /tocfl-a1-2/
 - Tes Kosakata TOCFL A1 (500 soal: 250 arti + 250 pinyin, 10 bagian, 1x percobaan): /tocfl-a1-500/
 - PR Artikan Kalimat (7 soal): /pr-artikan-1/
 - Kuis Hafalan Kosakata (200 soal, 167 kata, boleh diulang): /hafalan/
